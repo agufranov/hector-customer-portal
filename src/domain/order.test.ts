@@ -4,7 +4,13 @@ import { formatMoney, getNextStep, getOrder, getSummary, scenarios, sumKopecks }
 describe('деньги и исходные данные', () => {
   it('сверяет 9 оценённых строк и фиксированный счёт на 13 178 600 копеек', () => {
     const order = getOrder('original');
-    expect(getSummary(order)).toEqual({ total: 10, matched: 9, pending: 1, unavailable: 0, pricedTotalKopecks: 13178600 });
+    expect(getSummary(order)).toEqual({
+      total: 10,
+      matched: 9,
+      pending: 1,
+      unavailable: 0,
+      pricedTotalKopecks: 13178600,
+    });
     expect(order.invoice?.totalKopecks).toBe(13178600);
     expect(order.invoice?.itemIds).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     expect(order.items[9]?.lineTotalKopecks).toBeNull();
@@ -14,10 +20,14 @@ describe('деньги и исходные данные', () => {
     expect(formatMoney(31).replace(/\s/g, ' ')).toBe('0,31 ₽');
     expect(formatMoney(13178600).replace(/\s/g, ' ')).toBe('131 786 ₽');
   });
-  it.each([-1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1])('отклоняет некорректную сумму %s', (value) => {
-    expect(() => sumKopecks([value])).toThrow();
-  });
-  it('отклоняет переполнение суммы', () => expect(() => sumKopecks([Number.MAX_SAFE_INTEGER, 1])).toThrow());
+  it.each([-1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1])(
+    'отклоняет некорректную сумму %s',
+    (value) => {
+      expect(() => sumKopecks([value])).toThrow();
+    },
+  );
+  it('отклоняет переполнение суммы', () =>
+    expect(() => sumKopecks([Number.MAX_SAFE_INTEGER, 1])).toThrow());
 });
 
 describe('независимость обработки и оплаты', () => {
@@ -46,7 +56,9 @@ describe('независимость обработки и оплаты', () => 
       const order = getOrder(scenario.id);
       expect(order.invoice?.totalKopecks).toBe(original.invoice?.totalKopecks);
       expect(order.invoice?.itemIds).toEqual(original.invoice?.itemIds);
-      expect(order.items.filter((item) => item.status === 'matched')).toEqual(original.items.filter((item) => item.status === 'matched'));
+      expect(order.items.filter((item) => item.status === 'matched')).toEqual(
+        original.items.filter((item) => item.status === 'matched'),
+      );
     }
     expect(getOrder('original')).toEqual(original);
     expect(getOrder('original').invoice?.paymentStatus).toBe('unpaid');
