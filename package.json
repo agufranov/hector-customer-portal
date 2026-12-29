@@ -10,7 +10,9 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "check": "tsc -b && vitest run"
+    "check": "tsc -b && vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.0",
@@ -29,5 +31,8 @@
     "typescript": "~5.9.3",
     "vite": "^7.3.0",
     "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }
