@@ -1,3 +1,4 @@
+import { MobileInvoiceBar } from './components/MobileInvoiceBar';
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, CheckCheck, ChevronRight, SlidersHorizontal } from 'lucide-react';
 import { formatMoney, getOrder, getSummary, isScenarioId, scenarios } from './domain/order';
@@ -155,6 +156,7 @@ export function App() {
             : 'Счёт ещё не выставлен.'}
         </div>
       </main>
+      <MobileInvoiceBar invoice={order.invoice} />
       <footer className="page-width site-footer">
         <span>Гектор · Кабинет покупателя</span>
         <span>Учебный прототип. Не для реальных платежей.</span>

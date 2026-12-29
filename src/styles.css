@@ -258,7 +258,7 @@ summary::-webkit-details-marker {
   align-items: center;
   gap: 10px;
   margin-top: 27px;
-  color: #6d7888;
+  color: #606e82;
   font-size: 11px;
 }
 .breadcrumb span:last-child {
@@ -418,7 +418,7 @@ h1 {
   line-height: 1.6;
 }
 .future .step-title {
-  color: #717e90;
+  color: #647083;
 }
 .status-summary {
   padding: 24px;
@@ -577,7 +577,7 @@ h1 {
   margin-left: auto;
   font-size: 10px;
   font-weight: 550;
-  opacity: 0.8;
+  opacity: 1;
 }
 .download-button:hover {
   background: var(--blue-dark);
@@ -1527,5 +1527,61 @@ h1 {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
+  }
+}
+.mobile-invoice-bar {
+  display: none;
+}
+@media (max-width: 600px) {
+  .mobile-invoice-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid #d5deeb;
+    box-shadow: 0 -4px 20px #2439580a;
+  }
+  .mobile-invoice-bar > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .mobile-invoice-bar span {
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .mobile-invoice-bar strong {
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .mobile-invoice-bar a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 15px;
+    min-height: 44px;
+    background: var(--blue);
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 650;
+  }
+  .mobile-invoice-bar a:hover {
+    background: var(--blue-dark);
+  }
+  .site-footer {
+    padding-bottom: 108px;
+  }
+  .unresolved-row {
+    scroll-margin-bottom: 110px;
   }
 }

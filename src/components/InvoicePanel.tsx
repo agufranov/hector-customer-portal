@@ -12,7 +12,7 @@ export function InvoicePanel({ order }: { order: Order }) {
   const next = getNextStep(order);
   return (
     <aside className="invoice-sidebar" aria-label="Счёт и следующие действия">
-      <section className="invoice-card" aria-labelledby="invoice-title">
+      <section id="invoice-card" className="invoice-card" aria-labelledby="invoice-title">
         <div className="invoice-header">
           <span className="document-icon">
             <FileText size={20} aria-hidden="true" />
@@ -33,7 +33,11 @@ export function InvoicePanel({ order }: { order: Order }) {
               <strong>{formatMoney(invoice.totalKopecks)}</strong>
             </div>
             <p className="tax-note">Дополнительный НДС не начисляется</p>
-            <a className="download-button" href={invoice.url} download={invoice.filename}>
+            <a
+              className="download-button"
+              href={`${import.meta.env.BASE_URL}${invoice.url.replace(/^\/+/, '')}`}
+              download={invoice.filename}
+            >
               <ArrowDownToLine size={18} aria-hidden="true" /> Скачать счёт <span>PDF</span>
             </a>
             <p className="training-note">Учебный счёт. Не для реальной оплаты.</p>
